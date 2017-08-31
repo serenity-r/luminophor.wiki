@@ -17,3 +17,9 @@ The [phosphor](https://github.com/phosphorjs/phosphor) package was [forked](http
 The resulting `phosphor.js` file is incorporated in the `inst/htmlwidgets/lib/phosphorjs` directory [here](https://github.com/serenity-r/phosphorr/tree/master/inst/htmlwidgets/lib/phosphorjs).
 
 If the library needs to be updated, read the workflow [here](https://github.com/serenity-r/phosphor#workflow).
+
+# CSS Templates
+
+Utilizing the following to toggle between templates:  http://ianjgough.com/jquery/add-and-remove-stylesheets-with-jquery/
+
+Essentially, CSS files are being created for each template.  ID them, and then remove/add as needed to modify templates.  One big issue:  PhosphorJS appears to JS the heck out of widget placement, i.e. styles are set dynamically with every widget having an absolute position.  If you want to change sizes of elements (like taller nav), it can really throw things off, requiring your own JS solution to adjust everything appropriately.  Due to this pain in the arse, I will return to this issue later.
