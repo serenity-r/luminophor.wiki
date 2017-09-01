@@ -23,3 +23,9 @@ If the library needs to be updated, read the workflow [here](https://github.com/
 Utilizing the following to toggle between templates:  http://ianjgough.com/jquery/add-and-remove-stylesheets-with-jquery/
 
 Essentially, CSS files are being created for each template.  ID them, and then remove/add as needed to modify templates.  One big issue:  PhosphorJS appears to JS the heck out of widget placement, i.e. styles are set dynamically with every widget having an absolute position.  If you want to change sizes of elements (like taller nav), it can really throw things off, requiring your own JS solution to adjust everything appropriately.  Due to this pain in the arse, I will return to this issue later.
+
+## Necessary vs. Sufficient
+
+Very important issue that discusses necessary css styling (i.e. styling that doesn't have absolute sizes for widgets) vs. template styling that specifies widget sizes (which are located in the examples):  https://github.com/phosphorjs/phosphor/issues/247
+
+Idea is to strip the template styles from the webpack library and include them separately.
