@@ -41,7 +41,7 @@ phosphorr::phosphorr(elementId = "mybox")
 Then, insert your HTML to create the element and widget.
 
 ```javascript
-$("#mybox").append("<div id='steve'></div>");
+$("#mybox").append("<div id='steve'><div></div></div>");
 var steve = new phosphorjs.Widget({node: document.getElementById("steve")});
 ```
 
