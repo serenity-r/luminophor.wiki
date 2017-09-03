@@ -29,3 +29,33 @@ Essentially, CSS files are being created for each template.  ID them, and then r
 Very important issue that discusses necessary css styling (i.e. styling that doesn't have absolute sizes for widgets) vs. template styling that specifies widget sizes (which are located in the examples):  https://github.com/phosphorjs/phosphor/issues/247
 
 Idea is to strip the template styles from the webpack library and include them separately.
+
+# Adding Widgets
+
+First, create the BoxPanel and DockPanel in the R console:
+
+```r
+phosphorr::phosphorr(elementId = "mybox")
+```
+
+Then, insert your HTML to create the element and widget.
+
+```javascript
+$("#mybox").append("<div id='steve'></div>");
+var steve = phosphorjs.Widget({node: document.getElementById("steve")});
+```
+
+Let's go ahead and attach it to the DockPanel now, even though it isn't fully initialized.  We can do this as PhosphorJS has its own reactive DOM, so if we make any changes to `steve`, it will automatically be updated in the DOM (slick!).
+
+```javascript
+HTMLWidgets.find("#mybox").getBox().widgets[0].addWidget(steve);
+```
+
+It should now show.  Let's now finish the initialization by adding the correct classes, title and flags:
+
+```javascript
+steve.addClass("red");
+steve.addClass("content");
+steve.title.label = "Steve";
+steve.title.closable = true;
+```
