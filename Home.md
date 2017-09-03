@@ -42,7 +42,7 @@ Then, insert your HTML to create the element and widget.
 
 ```javascript
 $("#mybox").append("<div id='steve'></div>");
-var steve = phosphorjs.Widget({node: document.getElementById("steve")});
+var steve = new phosphorjs.Widget({node: document.getElementById("steve")});
 ```
 
 Let's go ahead and attach it to the DockPanel now, even though it isn't fully initialized.  We can do this as PhosphorJS has its own reactive DOM, so if we make any changes to `steve`, it will automatically be updated in the DOM (slick!).
