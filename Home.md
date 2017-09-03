@@ -54,8 +54,8 @@ HTMLWidgets.find("#mybox").getBox().widgets[0].addWidget(steve);
 It should now show.  Let's now finish the initialization by adding the correct classes, title and flags:
 
 ```javascript
-steve.addClass("red");
 steve.addClass("content");
+steve.addClass("green");
 steve.title.label = "Steve";
 steve.title.closable = true;
 ```
