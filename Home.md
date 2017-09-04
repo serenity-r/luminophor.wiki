@@ -59,3 +59,42 @@ steve.addClass("green");
 steve.title.label = "Steve";
 steve.title.closable = true;
 ```
+
+# Fullscreen Mode
+
+Check this discussion:  https://github.com/phosphorjs/phosphor/issues/188
+
+First, grab the dock.
+
+```javascript
+var myDock = HTMLWidgets.find("#mybox").getBox().widgets[0];
+```
+
+Then, set the dock to single-document mode, which will hide the tabs:
+
+```javascript
+myDock.mode = 'single-document';
+```
+
+How to change tabs?  Activate them!  To illustrate, we'll cycle through using a widget iterator.
+
+```javascript
+var myWidgets = myDock.widgets();
+myDock.activateWidget(myWidgets.next());
+myDock.activateWidget(myWidgets.next()); // Assumes two tabs
+```
+
+Now, we minimize back!  
+
+```javascript
+myDock.mode = 'multiple-document';
+```
+
+Problem is, it restores to tabbed layout (or original layout).  Need to use `saveLayout` and `restoreLayout` as follows.
+
+```javascript
+var myLayout = myDock.saveLayout();
+myDock.mode = 'single-document';
+myDock.mode = 'multiple-document';
+myDock.restoreLayout(myLayout);
+```
