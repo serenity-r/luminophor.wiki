@@ -30,6 +30,28 @@ Very important issue that discusses necessary css styling (i.e. styling that doe
 
 Idea is to strip the template styles from the webpack library and include them separately.
 
+# Example
+
+```javascript
+// Create BoxPanel
+box = new phosphorjs.BoxPanel({ direction: 'left-to-right', spacing: 0 });
+
+// Create DockPanel
+var dock = new phosphorjs.DockPanel();
+
+// Create ContentWidget (right now, uses predefined function)
+var r1 = new phosphorjs.ContentWidget('Red');
+var r2 = new phosphorjs.ContentWidget('Blue');
+
+// Add widgets in appropriate places - this can be done in any order
+dock.addWidget(r1);
+dock.addWidget(r2);
+box.addWidget(dock);
+
+// Attach BoxPanel to el
+phosphorjs.Widget.attach(box, $('#'+el.id).find(".phosphorr-shim")[0]);
+```
+
 # Adding Widgets
 
 First, create the BoxPanel and DockPanel in the R console:
