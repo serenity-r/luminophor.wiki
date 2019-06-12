@@ -89,7 +89,7 @@ Check this discussion:  https://github.com/phosphorjs/phosphor/issues/188
 First, grab the dock.
 
 ```javascript
-var myDock = HTMLWidgets.find("#mybox").getBox().widgets[0];
+var myDock = HTMLWidgets.find("#mybox").getDock();
 ```
 
 Then, set the dock to single-document mode, which will hide the tabs:
