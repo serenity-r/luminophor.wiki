@@ -121,8 +121,11 @@ server <- function(input, output, session) {
 
 The idea is to create the UI the normal way with attributes set to desired initializations (like sizes and reference widgets). Then, in JavaScript, we set up listeners for the DOM (using [Mutation Observers](https://itnext.io/mutation-observers-to-the-rescue-c73e786158c0) - also see [this StackOverflow post](https://stackoverflow.com/questions/20156453/how-to-detect-element-being-added-removed-from-dom-element/20156615)) so that when it detects these new elements are added, it binds things appropriately to PhosphorJS.  I didn't implement this as (1) it seemed a little sketchy, (2) I was worried about performance, and (3) it is not supported in IE10.
 
-I'm sure I will try this in the future as I think it would truly address the issue.  Again, the dock and widgets could be set up as input and/or output Shiny objects, but I think these don't really fit into those categories.
+I'm sure I will try this in the future as I think it would truly address the issue.  Again, the dock and widgets could be set up as input and/or output Shiny objects, but I think these don't really fit into those categories.  It barely fits into the HTMLWidget specification as it's not *really* a JavaScript visualization library.  It lives there now for convenience sake.
 
 Some other useful articles on Mutation Observers:
 - [MutationObserver API](https://davidwalsh.name/mutationobserver-api) (David Walsh)
 - [MDN web docs](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)
+
+Additional notes:
+- If Mutation Observers get implemented, make sure you [disconnect](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect) them.
