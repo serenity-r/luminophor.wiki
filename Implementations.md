@@ -129,3 +129,7 @@ Some other useful articles on Mutation Observers:
 
 Additional notes:
 - If Mutation Observers get implemented, make sure you [disconnect](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect) them.
+
+# Widgets created in UI as input elements
+
+Okay, fine, I remember seeing an example of Shiny elements that were hidden inputs.  This might be the way to go, in particular as certain events could be useful to capture from docks and widgets, such as addition or removal of widgets from a dock, or layout changes, etc.
