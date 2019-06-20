@@ -1,0 +1,1 @@
+[Adding icons to tabs](https://github.com/phosphorjs/phosphor/issues/226)
