@@ -12,17 +12,17 @@ In case naming becomes an issue:
 
 # Roadmap/Changelog
 
-The [phosphor](https://github.com/phosphorjs/phosphor) package was [forked](https://github.com/serenity-r/phosphor) to create a [client-side library](https://github.com/serenity-r/phosphor#phosphor).
+The [lumino](https://github.com/jupyterlab/lumino) package was [forked](https://github.com/serenity-r/luminophor) to create a [client-side library](https://github.com/serenity-r/luminophor#luminophor).
 
-The resulting `phosphor.js` file is incorporated in the `inst/htmlwidgets/lib/phosphorjs` directory [here](https://github.com/serenity-r/phosphorr/tree/master/inst/htmlwidgets/lib/phosphorjs).
+The resulting `luminophor.js` file is incorporated in the `inst/htmlwidgets` directory [here](https://github.com/serenity-r/luminophor/blob/master/inst/htmlwidgets/luminophor.js).
 
-If the library needs to be updated, read the workflow [here](https://github.com/serenity-r/phosphor#workflow).
+If the library needs to be updated, read the workflow [here](https://github.com/serenity-r/luminophor#workflow).
 
 # CSS Templates
 
 Utilizing the following to toggle between templates:  http://ianjgough.com/jquery/add-and-remove-stylesheets-with-jquery/
 
-Essentially, CSS files are being created for each template.  ID them, and then remove/add as needed to modify templates.  One big issue:  PhosphorJS appears to JS the heck out of widget placement, i.e. styles are set dynamically with every widget having an absolute position.  If you want to change sizes of elements (like taller nav), it can really throw things off, requiring your own JS solution to adjust everything appropriately.  Due to this pain in the arse, I will return to this issue later.
+Essentially, CSS files are being created for each template.  ID them, and then remove/add as needed to modify templates.  One big issue:  Lumino appears to JS the heck out of widget placement, i.e. styles are set dynamically with every widget having an absolute position.  If you want to change sizes of elements (like taller nav), it can really throw things off, requiring your own JS solution to adjust everything appropriately.  Due to this pain in the arse, I will return to this issue later.
 
 ## Necessary vs. Sufficient
 
@@ -34,14 +34,14 @@ Idea is to strip the template styles from the webpack library and include them s
 
 ```javascript
 // Create BoxPanel
-box = new phosphorjs.BoxPanel({ direction: 'left-to-right', spacing: 0 });
+box = new lumino.BoxPanel({ direction: 'left-to-right', spacing: 0 });
 
 // Create DockPanel
-var dock = new phosphorjs.DockPanel();
+var dock = new lumino.DockPanel();
 
 // Create ContentWidget (right now, uses predefined function)
-var r1 = new phosphorjs.ContentWidget('Red');
-var r2 = new phosphorjs.ContentWidget('Blue');
+var r1 = new lumino.ContentWidget('Red');
+var r2 = new lumino.ContentWidget('Blue');
 
 // Add widgets in appropriate places - this can be done in any order
 dock.addWidget(r1);
@@ -49,7 +49,7 @@ dock.addWidget(r2);
 box.addWidget(dock);
 
 // Attach BoxPanel to el
-phosphorjs.Widget.attach(box, $('#'+el.id).find(".phosphorr-shim")[0]);
+lumino.Widget.attach(box, $('#'+el.id).find(".luminophor-shim")[0]);
 ```
 
 # Adding Widgets
@@ -57,17 +57,17 @@ phosphorjs.Widget.attach(box, $('#'+el.id).find(".phosphorr-shim")[0]);
 First, create the BoxPanel and DockPanel in the R console:
 
 ```r
-phosphorr::phosphorr(elementId = "mybox")
+luminophor::luminophor(elementId = "mybox")
 ```
 
 Then, insert your HTML to create the element and widget.
 
 ```javascript
 $("#mybox").append("<div id='steve'><div></div></div>");
-var steve = new phosphorjs.Widget({node: document.getElementById("steve")});
+var steve = new lumino.Widget({node: document.getElementById("steve")});
 ```
 
-Let's go ahead and attach it to the DockPanel now, even though it isn't fully initialized.  We can do this as PhosphorJS has its own reactive DOM, so if we make any changes to `steve`, it will automatically be updated in the DOM (slick!).
+Let's go ahead and attach it to the DockPanel now, even though it isn't fully initialized.  We can do this as Lumino has its own reactive DOM, so if we make any changes to `steve`, it will automatically be updated in the DOM (slick!).
 
 ```javascript
 HTMLWidgets.find("#mybox").getBox().widgets[0].addWidget(steve);
